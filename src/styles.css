@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+@import "@fontsource/outfit/latin-600.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+
+@theme {
+  --color-bg: #09090b;
+  --color-elevated: #141416;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+  --color-border: #2c2c31;
+  --color-accent: #e7e9ee;
+  --color-accent-fg: #09090b;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+  body {
+    margin: 0;
+    min-height: 100%;
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-fg) 18%, transparent);
+    color: var(--color-fg);
+  }
+}
+
+.safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(4.25rem, calc(env(safe-area-inset-bottom) + 3.5rem));
+}
+
+.chrome-fade {
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock-scroll {
+  max-height: min(70svh, 100%);
+  overflow-y: auto;
+}
+
+.viz-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.viz-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+.viz-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-fg);
+}
+.viz-range::-moz-range-track {
+  height: 2px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+.viz-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-fade {
+    transition: none;
+  }
+}
